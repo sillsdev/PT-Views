@@ -33,7 +33,7 @@
    <xsl:variable name="letulcsub2">UUUUUUUUUUUUUUUUUUUUUUUUUULLLLLLLLLLLLLLLLLLLLLLLLLL</xsl:variable>
    <xsl:variable name="letulcendpuncsub">$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$%%%</xsl:variable>
    <xsl:variable name="lsq">‘</xsl:variable>
-   <xsl:variable name="moddate">2026-10-09</xsl:variable>
+   <xsl:variable name="moddate">2026-11-20</xsl:variable>
    <xsl:variable name="modified"> Modified: </xsl:variable>
    <xsl:variable name="numb">1234567890</xsl:variable>
    <xsl:variable name="numbsub">##########</xsl:variable>
@@ -59,6 +59,8 @@
    <xsl:variable name="test">+ </xsl:variable>
    <xsl:variable name="N29-2find">+ …</xsl:variable>
    <xsl:variable name="N29-2replace">_++</xsl:variable>
+   <xsl:variable name="smtquotes">“‘’”</xsl:variable>
+   <xsl:variable name="smtquotessub">~~~~</xsl:variable>
    <xsl:template match="chapter[@number]">
       <xsl:if test="count(preceding::chapter[@number]) = 0">
          <xsl:call-template name="style"/>
@@ -81,6 +83,11 @@
    <xsl:template match="ref">
       <xsl:apply-templates select="*"/>
    </xsl:template>
+   <xsl:template match="char" mode="parasfm">\ <xsl:apply-templates select="node()"/>\*</xsl:template>
+   <xsl:template match="text()" mode="parasfm">
+      <xsl:value-of select="."/>
+   </xsl:template>
+   <xsl:template match="note" mode="parasfm"/>
    <xsl:template match="@*">
       <xsl:element name="span">
          <xsl:attribute name="class">
@@ -190,8 +197,6 @@ div {white-space: normal;}
 .err-para-s5-pre-8-31::after {content:'This first \\s5 of the set should include the first verse in the \\v verse range here.  [N8.31]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-s5-pre-8-32 {background:peachpuff;border-top:2pt solid red;}
 .err-para-s5-pre-8-32::after {content:'  [N8.32]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-para-s5-mid-8-3 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
-.err-para-s5-mid-8-3::after {content:'This \\s5 reference has invalid character(s). Numbers, colon, en dash, and letters a–j are allowed.  [N8.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-s5-mid-8-3-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
 .err-para-s5-mid-8-3-1::after {content:'This \\s5 reference has invalid character(s). Numbers, colon, en dash, comma, and letters a–j are allowed.  [N8.3.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-s5-mid-8-3-2 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
@@ -216,6 +221,14 @@ div {white-space: normal;}
 .err-para--mid-C07-3::after {content:'Left double quotes should be separated from left single quotes by a \\u202F narrow no-break space. Retype the space and second quote mark and Autocorrect will turn it into a narrow no-break space.  [NC07.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para--mid-C07-4 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
 .err-para--mid-C07-4::after {content:'Left single quotes should be separated from left double quotes by a \\u202F narrow no-break space. Retype the space and second quote mark and Autocorrect will turn it into a narrow no-break space.  [NC07.4]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para---C07-5-1 {background:peachpuff;}
+.err-para---C07-5-1::after {content:'A \\u202F narrow-no-break space should not occur after right single or double quote, when followed by a letter. It should be a regular space.  [NC07.5.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para---C07-5-2 {background:peachpuff;}
+.err-para---C07-5-2::after {content:'A \\u202F narrow-no-break space should not occur after right single or double quote, when followed by a letter. It should be a regular space.  [NC07.5.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para---C07-6-1 {background:peachpuff;}
+.err-para---C07-6-1::after {content:'Only a ros* or a curly quote mark is allowed in front of this narrow nonbreaking space.  [NC07.6.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para---C07-6-2 {background:peachpuff;}
+.err-para---C07-6-2::after {content:'Only a ros* or a curly quote mark is allowed in front of this narrow nonbreaking space.  [NC07.6.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para--mid-C08-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
 .err-para--mid-C08-1::after {content:'The three full stops should be the ellipsis character. Retype them and Autocorrect will make it the ellipsis.  [NC08.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para--mid-C08-15 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
@@ -274,14 +287,6 @@ div {white-space: normal;}
 .err-para-b-post-23-3::after {content:'A \\b2 should not follow a \\b.  [N23.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-b-mid-23-5 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
 .err-para-b-mid-23-5::after {content:'A \\b paragraph should be empty.  [N23.5]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-para-n1-mid-12-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
-.err-para-n1-mid-12-1::after {content:'The contents of this \\n1 \\tec is a portion of the previous \\n1 \\tec. Perhaps this should be an \\n2?  [N12.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-para-n1-post-14-1 {background:peachpuff;border-bottom:2pt solid red;}
-.err-para-n1-post-14-1::after {content:'Only these paragraphs are allowed after a \\n1: \\n1 \\n2 \\n3 \\ntn \\qp \\q1tn \\q2tn \\b \\b2 \\b3 \\p \\s5 \\li1 \\hb1 \\s3 \\gra \\c.  [N14.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-para-n1-mid-10-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
-.err-para-n1-mid-10-1::after {content:'There should be only one \\tec per \\n1 paragraph.  [N10.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-para-n1-mid-10-1-4 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
-.err-para-n1-mid-10-1-4::after {content:'This \\n1 paragraph is missing a \\tec, or perhaps should be a \\n2 or a \\ntn.  [N10.1.4]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-n2-pre-12-8-1 {background:peachpuff;border-top:2pt solid red;}
 .err-para-n2-pre-12-8-1::after {content:'There is no \\n1 preceding this \\n2. It should be an \\n1.  [N12.8.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-n2-mid-10-1-2 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
@@ -316,6 +321,12 @@ div {white-space: normal;}
 .err-para-n3-mid-12-6-1::after {content:'The contents of this \\n3 \\tec are not found in the preceding \\n2 or \\n1 \\tec.  [N12.6.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-n3-pre-12-8-2 {background:peachpuff;border-top:2pt solid red;}
 .err-para-n3-pre-12-8-2::after {content:'The \\n3 occurs before any \\n2 in this \\s5 note group.  [N12.8.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para-n1-mid-12-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
+.err-para-n1-mid-12-1::after {content:'The contents of this \\n1 \\tec is a portion of the previous \\n1 \\tec. Perhaps this should be an \\n2?  [N12.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para-n1-post-14-1 {background:peachpuff;border-bottom:2pt solid red;}
+.err-para-n1-post-14-1::after {content:'Only these paragraphs are allowed after a \\n1: \\n1 \\n2 \\n3 \\ntn \\qp \\q1tn \\q2tn \\b \\b2 \\b3 \\p \\s5 \\li1 \\hb1 \\s3 \\gra \\c.  [N14.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-para-n1-mid-10-1-4 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
+.err-para-n1-mid-10-1-4::after {content:'This \\n1 paragraph is missing a \\tec, or perhaps should be a \\n2 or a \\ntn.  [N10.1.4]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-s3-mid-19-4 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
 .err-para-s3-mid-19-4::after {content:'The verse number in this \\s3 does not match the current verse number in \\v above or the hyphen should be a en dash.  [N19.4]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-para-s3-mid-19-4-1 {background:peachpuff;border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;}
@@ -424,18 +435,20 @@ div {white-space: normal;}
 .err-char---C04::after {content:'This character SFM is not closed. No end marker was found.  [NC04]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char--post-C08-19 {background:orange;border-right:4pt solid red;}
 .err-char--post-C08-19::after {content:'There should be a space before the ellipsis following this character markup.  [NC08.19]';border:2pt solid thistle;border-left:5pt solid tomato;}
-.err-char-tec-mid-10-2-1 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
-.err-char-tec-mid-10-2-1::after {content:'The \\tec should be at the start of the paragraph (or you are not using an \\n1, \\n2, or \\n3 style).  [N10.2.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-tec--10-2-1 {background:orange;}
+.err-char-tec--10-2-1::after {content:'The \\tec should be at the start of the paragraph (or you are not using an \\n1, \\n2, or \\n3 style).  [N10.2.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-mid-11-1 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
 .err-char-tec-mid-11-1::after {content:'The first character should not be punctuation unless you are specifically talking about that punctuation in this Note, or it is a short quote within a larger text.  [N11.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-mid-20-3 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
 .err-char-tec-mid-20-3::after {content:'A \\tec cannot contain a footnote (\\f ...\\f*). It must be after the \\tec*.  [N20.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-mid-10-32-1 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
-.err-char-tec-mid-10-32-1::after {content:'The last character of this \\tec should be a colon when not followed by \\ros  [N10.32.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-tec-mid-10-32-1::after {content:'The last character of this \\tec should be a colon when it is the only or last \\tec in the paragraph.  [N10.32.1]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-mid-10-32-2 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
-.err-char-tec-mid-10-32-2::after {content:'The last character of this \\tec should be a colon when not followed by \\ros  [N10.32.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-tec-mid-10-32-2::after {content:'The last character of this \\tec should not be a colon when there is a following \\tec  [N10.32.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-tec-pre-10-32-3 {background:orange;border-left:4pt solid red;}
+.err-char-tec-pre-10-32-3::after {content:'There are multiple \\tec in this paragraph so each must be preceded by a \\ros.  [N10.32.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-pre-10-2-3 {background:orange;border-left:4pt solid red;}
-.err-char-tec-pre-10-2-3::after {content:'This \\tec should not be here. There should be only one \\tec at the start of this paragraph.  [N10.2.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-tec-pre-10-2-3::after {content:'This \\tec should not be here. There should be a \\ros before a  \\tec  if there are more than one \\tec otherwise the \\tec should be at the start of this paragraph.  [N10.2.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tec-mid-10-31 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
 .err-char-tec-mid-10-31::after {content:'The last character of this \\tec should be a colon, not a space.  [N10.31]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-trs-mid-10-4 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
@@ -486,10 +499,12 @@ div {white-space: normal;}
 .err-char-rgm-pre-28-2::after {content:'The \\rgm should be immediately after the word it modifies.  [N28.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-rgm-post-28-5 {background:orange;border-right:4pt solid red;}
 .err-char-rgm-post-28-5::after {content:'A letter should not immediately follow an \\rgm*.  [N28.5]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-ros--C07-7 {background:orange;}
+.err-char-ros--C07-7::after {content:'Only a ros* or a curly quote mark is allowed in front of this narrow nonbreaking space.  [NC07.7]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-ros-post-29-2 {background:orange;border-right:4pt solid red;}
 .err-char-ros-post-29-2::after {content:'There should be a narrow no-break space (\\u202F) or an ellipsis character (…) after the \\ros*. For a narrow no-break space, type in a normal space after the \\ros* and autocorrect will change it to the right one.  [N29.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-ros-pre-29-3 {background:orange;border-left:4pt solid red;}
-.err-char-ros-pre-29-3::after {content:'There should be a space, opeing bracket or ellipsis before this \\ros.  [N29.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
+.err-char-ros-pre-29-3::after {content:'There should be a space, opeing bracket or ellipsis or possibly an open quote mark before this \\ros.  [N29.3]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-tre-mid-30-2 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
 .err-char-tre-mid-30-2::after {content:'There is a space before the closing SFM. Best to put the space after the close, except if followed by \\teu.  [N30.2]';border:2pt solid thistle;border-left:5pt solid tomato;}
 .err-char-teu-mid-30-3 {border-left:2pt dotted red;border-top:2pt dotted red;border-bottom:2pt dotted red;background:orange;}
@@ -741,6 +756,10 @@ div {white-space: normal;}
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="countnext-p"
                     select="count(following-sibling::*[child::verse][1])"/>
       <xsl:if test="$debug = 'on'">
@@ -765,7 +784,7 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
          </xsl:comment>
       </xsl:if>
       <xsl:variable name="currefv"
-                    select="translate(substring-after(text()[1],':'),$validvletcomma,'')"/>
+                    select="normalize-space(translate(substring-after(text()[1],':'),$validvletcomma,''))"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> currefv = <xsl:value-of select="concat($sq,$currefv,$sq,' ')"/>
          </xsl:comment>
@@ -889,6 +908,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
                </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
                   <xsl:text> err-para--mid-C08-1</xsl:text>
@@ -981,7 +1024,7 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                   </xsl:if>
                </xsl:if>
                <!--ref 8.21.2 - rank=-->
-               <xsl:if test="not($prevhyphen) and not($refvendash) and $hasvlet">
+               <xsl:if test="not($prevhyphen) and not($refvendash) and $hasvlet and not($hasreordered)">
                   <xsl:if test="$currefv != $preverse">
                      <xsl:text> err-para-s5-mid-8-21-2</xsl:text>
                   </xsl:if>
@@ -1002,12 +1045,6 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="$prevhyphen and $refvendash">
                   <xsl:if test="($currefv1 &lt; $preverser1) or ($currefv1 &gt; $preverser2) or ($currefv2 &lt; $preverser2) or ($currefv2 &gt; $preverser2)">
                      <xsl:text> err-para-s5-mid-8-27</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref 8.3 - rank=-->
-               <xsl:if test="string-length(translate(.,$validcvnumbletpunc,'')) &gt; 0">
-                  <xsl:if test="not($hasreordered)">
-                     <xsl:text> err-para-s5-mid-8-3</xsl:text>
                   </xsl:if>
                </xsl:if>
                <!--ref 8.3.1 - rank=-->
@@ -1071,9 +1108,18 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="alltext" select="."/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> alltext = <xsl:value-of select="concat($sq,$alltext,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="para-text" select="."/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> para-text = <xsl:value-of select="concat($sq,$para-text,$sq,' ')"/>
          </xsl:comment>
       </xsl:if>
       <xsl:comment>
@@ -1109,6 +1155,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -1215,6 +1285,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="alltext" select="."/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> alltext = <xsl:value-of select="concat($sq,$alltext,$sq,' ')"/>
@@ -1264,6 +1338,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -1375,6 +1473,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="dqstr01" select="substring-before($paratxt,$rdq)"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> dqstr01 = <xsl:value-of select="concat($sq,$dqstr01,$sq,' ')"/>
@@ -1633,6 +1735,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -1838,6 +1964,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="countjmp" select="count(*[@style = 'jmp'])"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> countjmp = <xsl:value-of select="concat($sq,$countjmp,$sq,' ')"/>
@@ -1887,6 +2017,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -2006,6 +2160,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="hascvref"
                     select="contains(translate(node()[not(self::*)],$numb,$numbsub),'#:#')"/>
       <xsl:if test="$debug = 'on'">
@@ -2050,6 +2208,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -2165,6 +2347,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="nodecount" select="count(node())"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> nodecount = <xsl:value-of select="concat($sq,$nodecount,$sq,' ')"/>
@@ -2203,6 +2389,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -2303,541 +2513,6 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
          <xsl:apply-templates select="node()"/>
       </xsl:element>
    </xsl:template>
-   <!-- para @style=n1 -->
-   <xsl:template match="para[@style = 'n1']">
-      <xsl:variable name="paratxt">
-         <xsl:choose>
-            <xsl:when test="note">
-               <xsl:apply-templates select="node()" mode="paratxt"/>
-            </xsl:when>
-            <xsl:otherwise>
-               <xsl:value-of select="."/>
-            </xsl:otherwise>
-         </xsl:choose>
-      </xsl:variable>
-      <xsl:comment>
-paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
-      </xsl:comment>
-      <xsl:variable name="curteclen" select="string-length(*[@style = 'tec'][1]/text())"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> curteclen = <xsl:value-of select="concat($sq,$curteclen,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr01" select="substring-before($paratxt,$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr01 = <xsl:value-of select="concat($sq,$dqstr01,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr02"
-                    select="substring-before(substring-after($paratxt,$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr02 = <xsl:value-of select="concat($sq,$dqstr02,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr03"
-                    select="substring-before(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr03 = <xsl:value-of select="concat($sq,$dqstr03,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr04"
-                    select="substring-before(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr04 = <xsl:value-of select="concat($sq,$dqstr04,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr05"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr05 = <xsl:value-of select="concat($sq,$dqstr05,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr06"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr06 = <xsl:value-of select="concat($sq,$dqstr06,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr07"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr07 = <xsl:value-of select="concat($sq,$dqstr07,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr08"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr08 = <xsl:value-of select="concat($sq,$dqstr08,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr09"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr09 = <xsl:value-of select="concat($sq,$dqstr09,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="dqstr10"
-                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> dqstr10 = <xsl:value-of select="concat($sq,$dqstr10,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="curtec"
-                    select="substring(*[@style = 'tec'][1]/text(),1,$curteclen - 1)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> curtec = <xsl:value-of select="concat($sq,$curtec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="pren1tec"
-                    select="preceding::*[@style = 'n1'][child::*[@style = 'tec']][1]/*[@style = 'tec'][1]"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> pren1tec = <xsl:value-of select="concat($sq,$pren1tec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="countpren1"
-                    select="count(preceding::*[@style = 'n1'][child::*[@style = 'tec']][1]/preceding-sibling::*)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> countpren1 = <xsl:value-of select="concat($sq,$countpren1,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="countpres5"
-                    select="count(preceding::*[@style = 's5'][1]/preceding-sibling::*)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> countpres5 = <xsl:value-of select="concat($sq,$countpres5,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="countpresibnode" select="count(preceding-sibling::node())"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> countpresibnode = <xsl:value-of select="concat($sq,$countpresibnode,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="counttec" select="count(*[@style = 'tec'])"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> counttec = <xsl:value-of select="concat($sq,$counttec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="countteu" select="count(*[@style = 'teu'])"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> countteu = <xsl:value-of select="concat($sq,$countteu,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="hastecchild" select="boolean(child::*[@style = 'tec'])"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> hastecchild = <xsl:value-of select="concat($sq,$hastecchild,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr01" select="substring-after($dqstr01,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr01 = <xsl:value-of select="concat($sq,$indqstr01,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr02" select="substring-after($dqstr02,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr02 = <xsl:value-of select="concat($sq,$indqstr02,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr03" select="substring-after($dqstr03,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr03 = <xsl:value-of select="concat($sq,$indqstr03,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr04" select="substring-after($dqstr04,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr04 = <xsl:value-of select="concat($sq,$indqstr04,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr05" select="substring-after($dqstr05,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr05 = <xsl:value-of select="concat($sq,$indqstr05,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr06" select="substring-after($dqstr06,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr06 = <xsl:value-of select="concat($sq,$indqstr06,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr07" select="substring-after($dqstr07,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr07 = <xsl:value-of select="concat($sq,$indqstr07,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr08" select="substring-after($dqstr08,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr08 = <xsl:value-of select="concat($sq,$indqstr08,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr09" select="substring-after($dqstr09,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr09 = <xsl:value-of select="concat($sq,$indqstr09,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="indqstr10" select="substring-after($dqstr10,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> indqstr10 = <xsl:value-of select="concat($sq,$indqstr10,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="positiontec" select="positiontec"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> positiontec = <xsl:value-of select="concat($sq,$positiontec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="postcharn1tec"
-                    select="translate(substring(substring-after($pren1tec,$curtec),1, 1),$letulc,$letulcsub)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> postcharn1tec = <xsl:value-of select="concat($sq,$postcharn1tec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="precharn1tec"
-                    select="translate(substring(substring-before($pren1tec,$curtec),string-length(substring-before($pren1tec,$curtec)), 1),$letulc,$letulcsub)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> precharn1tec = <xsl:value-of select="concat($sq,$precharn1tec,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr01" select="ldqstr01"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr01 = <xsl:value-of select="concat($sq,$ldqstr01,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr02" select="ldqstr02"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr02 = <xsl:value-of select="concat($sq,$ldqstr02,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr03" select="ldqstr03"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr03 = <xsl:value-of select="concat($sq,$ldqstr03,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr04" select="ldqstr04"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr04 = <xsl:value-of select="concat($sq,$ldqstr04,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr05" select="ldqstr05"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr05 = <xsl:value-of select="concat($sq,$ldqstr05,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr06" select="ldqstr06"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr06 = <xsl:value-of select="concat($sq,$ldqstr06,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr07" select="ldqstr07"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr07 = <xsl:value-of select="concat($sq,$ldqstr07,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr08" select="ldqstr08"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr08 = <xsl:value-of select="concat($sq,$ldqstr08,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr09" select="ldqstr09"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr09 = <xsl:value-of select="concat($sq,$ldqstr09,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="ldqstr10" select="substring-before($indqstr10,$ldq)"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> ldqstr10 = <xsl:value-of select="concat($sq,$ldqstr10,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff01"
-                    select="string-length(translate($ldqstr01,$rsq,'')) - string-length(translate($ldqstr01,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff01 = <xsl:value-of select="concat($sq,$sqdiff01,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff02"
-                    select="string-length(translate($ldqstr02,$rsq,'')) - string-length(translate($ldqstr02,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff02 = <xsl:value-of select="concat($sq,$sqdiff02,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff03"
-                    select="string-length(translate($ldqstr03,$rsq,'')) - string-length(translate($ldqstr03,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff03 = <xsl:value-of select="concat($sq,$sqdiff03,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff04"
-                    select="string-length(translate($ldqstr04,$rsq,'')) - string-length(translate($ldqstr04,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff04 = <xsl:value-of select="concat($sq,$sqdiff04,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff05"
-                    select="string-length(translate($ldqstr05,$rsq,'')) - string-length(translate($ldqstr05,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff05 = <xsl:value-of select="concat($sq,$sqdiff05,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff06"
-                    select="string-length(translate($ldqstr06,$rsq,'')) - string-length(translate($ldqstr06,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff06 = <xsl:value-of select="concat($sq,$sqdiff06,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff07"
-                    select="string-length(translate($ldqstr07,$rsq,'')) - string-length(translate($ldqstr07,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff07 = <xsl:value-of select="concat($sq,$sqdiff07,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff08"
-                    select="string-length(translate($ldqstr08,$rsq,'')) - string-length(translate($ldqstr08,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff08 = <xsl:value-of select="concat($sq,$sqdiff08,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff09"
-                    select="string-length(translate($ldqstr09,$rsq,'')) - string-length(translate($ldqstr09,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff09 = <xsl:value-of select="concat($sq,$sqdiff09,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:variable name="sqdiff10"
-                    select="string-length(translate($ldqstr10,$rsq,'')) - string-length(translate($ldqstr10,$lsq,''))"/>
-      <xsl:if test="$debug = 'on'">
-         <xsl:comment> sqdiff10 = <xsl:value-of select="concat($sq,$sqdiff10,$sq,' ')"/>
-         </xsl:comment>
-      </xsl:if>
-      <xsl:comment>
-         <xsl:value-of select="concat(' ',preceding::chapter[1]/@number,':',preceding::verse[1]/@number,' ')"/>
-      </xsl:comment>
-      <xsl:element name="div">
-         <xsl:attribute name="class">
-            <xsl:value-of select="concat(@style,' ',name())"/>
-            <xsl:if test="preceding::chapter"><!--common para errors--><!--ref 9.1 - rank=-->
-               <xsl:if test="contains(translate(.,$numb,$numbsub),'#:#')">
-                  <xsl:if test="contains(translate(translate(.,$letlc,''),$numb,$numbsub),'#-#')">
-                     <xsl:text> err-para--mid-9-1</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref 23.1 - rank=-->
-               <xsl:if test="not(@style = 'b') and not(@style = 'b2')  and not(@style = 'tc2')  and not(@style = 'tc3') and not(@style = 'tc4') and not(@style = 'tc5')">
-                  <xsl:if test="string-length(text()) = 0 and count(*) = 0">
-                     <xsl:text> err-para--mid-23-1</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref C07.1 - rank=-->
-               <xsl:if test="contains(.,'’”') or contains(.,'’ ”') ">
-                  <xsl:text> err-para--mid-C07-1</xsl:text>
-               </xsl:if>
-               <!--ref C07.2 - rank=-->
-               <xsl:if test="contains(.,'”’') or contains(.,'” ’') ">
-                  <xsl:text> err-para--mid-C07-2</xsl:text>
-               </xsl:if>
-               <!--ref C07.3 - rank=-->
-               <xsl:if test="contains(.,'“‘')  or contains(.,'“ ‘') ">
-                  <xsl:text> err-para--mid-C07-3</xsl:text>
-               </xsl:if>
-               <!--ref C07.4 - rank=-->
-               <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
-                  <xsl:text> err-para--mid-C07-4</xsl:text>
-               </xsl:if>
-               <!--ref C08.1 - rank=1-->
-               <xsl:if test="contains(.,'...')">
-                  <xsl:text> err-para--mid-C08-1</xsl:text>
-               </xsl:if>
-               <!--ref C08.15 - rank=1-->
-               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub),' …$')">
-                  <xsl:if test="not(  contains(translate(.,'“‘','@@'),'@ …') ) ">
-                     <xsl:text> err-para--mid-C08-15</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref C08.2 - rank=2-->
-               <xsl:if test="contains(.,'. . .')">
-                  <xsl:text> err-para--mid-C08-2</xsl:text>
-               </xsl:if>
-               <!--ref C08.3 - rank=3-->
-               <xsl:if test="contains(.,'. . .')">
-                  <xsl:text> err-para--mid-C08-3</xsl:text>
-               </xsl:if>
-               <!--ref C08.4 - rank=4-->
-               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub),'$…$')">
-                  <xsl:text> err-para--mid-C08-4</xsl:text>
-               </xsl:if>
-               <!--ref 26.1 - rank=5-->
-               <xsl:if test="contains(text(),$sq) or contains(text(),$dq) ">
-                  <xsl:text> err-para--mid-26-1</xsl:text>
-               </xsl:if>
-               <!--ref C08.6 - rank=6-->
-               <xsl:if test="contains(.,' ….')">
-                  <xsl:text> err-para--mid-C08-6</xsl:text>
-               </xsl:if>
-               <!--ref C08.7 - rank=7-->
-               <xsl:if test="contains(.,' …,')">
-                  <xsl:text> err-para--mid-C08-7</xsl:text>
-               </xsl:if>
-               <!--ref C08.8 - rank=8-->
-               <xsl:if test="contains(.,' …?')">
-                  <xsl:text> err-para--mid-C08-8</xsl:text>
-               </xsl:if>
-               <!--ref C08.26 - rank=8-->
-               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub2),'…L') ">
-                  <xsl:text> err-para--mid-C08-26</xsl:text>
-               </xsl:if>
-               <!--ref C08.9 - rank=9-->
-               <xsl:if test="contains(.,' …!')">
-                  <xsl:text> err-para--mid-C08-9</xsl:text>
-               </xsl:if>
-               <!--ref C08.10 - rank=10-->
-               <xsl:if test="contains(.,' …”')">
-                  <xsl:text> err-para--mid-C08-10</xsl:text>
-               </xsl:if>
-               <!--ref C08.25 - rank=10-->
-               <xsl:if test="contains(.,';…')">
-                  <xsl:text> err-para--mid-C08-25</xsl:text>
-               </xsl:if>
-               <!--ref C08.11 - rank=11-->
-               <xsl:if test="contains(.,' …’')">
-                  <xsl:text> err-para--mid-C08-11</xsl:text>
-               </xsl:if>
-               <!--ref C08.12 - rank=12-->
-               <xsl:if test="contains(.,',…')">
-                  <xsl:text> err-para--mid-C08-12</xsl:text>
-               </xsl:if>
-               <!--ref C08.13 - rank=13-->
-               <xsl:if test="contains(translate(.,'“‘','@@'),'@ …')">
-                  <xsl:text> err-para--mid-C08-13</xsl:text>
-               </xsl:if>
-               <!--ref C08.16 - rank=16-->
-               <xsl:if test="contains($paratxt,'…(')">
-                  <xsl:text> err-para--mid-C08-16</xsl:text>
-               </xsl:if>
-               <!--ref C08.17 - rank=17-->
-               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub2),'L… U') or contains(translate(translate($paratxt,'“‘','@@'),$letulc,$letulcsub2),'L… @U')">
-                  <xsl:text> err-para--mid-C08-17</xsl:text>
-               </xsl:if>
-               <!--ref C08.18 - rank=18-->
-               <xsl:if test="contains(translate(translate($paratxt,'’”','@@'),$letulc,$letulcsub2),'L…@ U')">
-                  <xsl:text> err-para--mid-C08-18</xsl:text>
-               </xsl:if>
-               <!--specific para errors-->
-               <!--ref 12.1 - rank=-->
-               <xsl:if test="$counttec &gt; 0 and contains($pren1tec,$curtec) and $precharn1tec != '$' and $postcharn1tec != '$'">
-                  <xsl:if test="$countpres5 &lt; $countpren1">
-                     <xsl:text> err-para-n1-mid-12-1</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref 14.1 - rank=-->
-               <xsl:if test="position() != last()">
-                  <xsl:if test="not(following-sibling::*[1][@style = 'rem' or @style = 'n1' or @style = 'n2' or @style = 'n3' or @style = 'ntn' or @style = 'qp' or @style = 'q1tn' or @style = 'q2tn' or @style = 'b' or @style = 'b2' or @style = 'b3' or @style = 'p' or @style = 's5' or @style = 'li1' or @style = 'hb1' or @style = 's3' or name() = 'chapter' or @style = 'gra'])">
-                     <xsl:text> err-para-n1-post-14-1</xsl:text>
-                  </xsl:if>
-               </xsl:if>
-               <!--ref 10.1 - rank=5-->
-               <xsl:if test="$counttec &gt; 1">
-                  <xsl:text> err-para-n1-mid-10-1</xsl:text>
-               </xsl:if>
-               <!--ref 10.1.4 - rank=5-->
-               <xsl:if test="$counttec + $countteu  = 0 ">
-                  <xsl:text> err-para-n1-mid-10-1-4</xsl:text>
-               </xsl:if>
-            </xsl:if>
-         </xsl:attribute>
-         <xsl:variable name="closed" select="''"/>
-         <xsl:element name="span">
-            <xsl:attribute name="class">
-               <xsl:value-of select="concat('sfm-',@style,' sfm')"/>
-            </xsl:attribute>
-            <xsl:value-of select="concat('\',@style,' ')"/>
-         </xsl:element>
-         <xsl:apply-templates select="node()"/>
-         <xsl:if test="contains($indqstr01,'“') and $sqdiff01 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr01,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr02,'“') and $sqdiff02 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr02,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr03,'“') and $sqdiff03 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr03,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr04,'“') and $sqdiff04 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr04,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr05,'“') and $sqdiff05 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr05,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr06,'“') and $sqdiff06 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr06,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr07,'“') and $sqdiff07 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr07,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr08,'“') and $sqdiff08 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr08,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr09,'“') and $sqdiff09 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr09,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-         <xsl:if test="contains($indqstr10,'“') and $sqdiff10 = 0">
-            <xsl:text> </xsl:text>
-            <xsl:element name="span">
-               <xsl:attribute name="class">
-                  <xsl:value-of select="concat('quote-error-',@style)"/>
-               </xsl:attribute>
-               <xsl:value-of select="concat('“',substring-after($indqstr10,'“'),'”')"/>
-            </xsl:element>
-         </xsl:if>
-      </xsl:element>
-   </xsl:template>
    <!-- para @style=n2 -->
    <xsl:template match="para[@style = 'n2']">
       <xsl:variable name="paratxt">
@@ -2853,6 +2528,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="curteclen" select="string-length(*[@style = 'tec'][1]/text())"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> curteclen = <xsl:value-of select="concat($sq,$curteclen,$sq,' ')"/>
@@ -3291,6 +2970,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
                </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
                   <xsl:text> err-para--mid-C08-1</xsl:text>
@@ -3539,6 +3242,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="curteclen" select="string-length(*[@style = 'tec'][1]/text())"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> curteclen = <xsl:value-of select="concat($sq,$curteclen,$sq,' ')"/>
@@ -3925,6 +3632,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
                </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
                   <xsl:text> err-para--mid-C08-1</xsl:text>
@@ -4150,6 +3881,565 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
          </xsl:if>
       </xsl:element>
    </xsl:template>
+   <!-- para @style=n1 -->
+   <xsl:template match="para[@style = 'n1']">
+      <xsl:variable name="paratxt">
+         <xsl:choose>
+            <xsl:when test="note">
+               <xsl:apply-templates select="node()" mode="paratxt"/>
+            </xsl:when>
+            <xsl:otherwise>
+               <xsl:value-of select="."/>
+            </xsl:otherwise>
+         </xsl:choose>
+      </xsl:variable>
+      <xsl:comment>
+paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
+      </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
+      <xsl:variable name="curteclen" select="string-length(*[@style = 'tec'][1]/text())"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> curteclen = <xsl:value-of select="concat($sq,$curteclen,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr01" select="substring-before($paratxt,$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr01 = <xsl:value-of select="concat($sq,$dqstr01,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr02"
+                    select="substring-before(substring-after($paratxt,$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr02 = <xsl:value-of select="concat($sq,$dqstr02,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr03"
+                    select="substring-before(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr03 = <xsl:value-of select="concat($sq,$dqstr03,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr04"
+                    select="substring-before(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr04 = <xsl:value-of select="concat($sq,$dqstr04,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr05"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr05 = <xsl:value-of select="concat($sq,$dqstr05,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr06"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr06 = <xsl:value-of select="concat($sq,$dqstr06,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr07"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr07 = <xsl:value-of select="concat($sq,$dqstr07,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr08"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr08 = <xsl:value-of select="concat($sq,$dqstr08,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr09"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr09 = <xsl:value-of select="concat($sq,$dqstr09,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="dqstr10"
+                    select="substring-before(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after(substring-after($paratxt,$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq),$rdq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> dqstr10 = <xsl:value-of select="concat($sq,$dqstr10,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="curtec"
+                    select="substring(*[@style = 'tec'][1]/text(),1,$curteclen - 1)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> curtec = <xsl:value-of select="concat($sq,$curtec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="pren1tec"
+                    select="preceding::*[@style = 'n1'][child::*[@style = 'tec']][1]/*[@style = 'tec'][1]"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> pren1tec = <xsl:value-of select="concat($sq,$pren1tec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countpren1"
+                    select="count(preceding::*[@style = 'n1'][child::*[@style = 'tec']][1]/preceding-sibling::*)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countpren1 = <xsl:value-of select="concat($sq,$countpren1,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countpres5"
+                    select="count(preceding::*[@style = 's5'][1]/preceding-sibling::*)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countpres5 = <xsl:value-of select="concat($sq,$countpres5,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countpresibnode" select="count(preceding-sibling::node())"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countpresibnode = <xsl:value-of select="concat($sq,$countpresibnode,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="counttec" select="count(*[@style = 'tec'])"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> counttec = <xsl:value-of select="concat($sq,$counttec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countteu" select="count(*[@style = 'teu'])"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countteu = <xsl:value-of select="concat($sq,$countteu,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="hastecchild" select="boolean(child::*[@style = 'tec'])"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> hastecchild = <xsl:value-of select="concat($sq,$hastecchild,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr01" select="substring-after($dqstr01,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr01 = <xsl:value-of select="concat($sq,$indqstr01,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr02" select="substring-after($dqstr02,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr02 = <xsl:value-of select="concat($sq,$indqstr02,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr03" select="substring-after($dqstr03,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr03 = <xsl:value-of select="concat($sq,$indqstr03,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr04" select="substring-after($dqstr04,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr04 = <xsl:value-of select="concat($sq,$indqstr04,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr05" select="substring-after($dqstr05,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr05 = <xsl:value-of select="concat($sq,$indqstr05,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr06" select="substring-after($dqstr06,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr06 = <xsl:value-of select="concat($sq,$indqstr06,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr07" select="substring-after($dqstr07,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr07 = <xsl:value-of select="concat($sq,$indqstr07,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr08" select="substring-after($dqstr08,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr08 = <xsl:value-of select="concat($sq,$indqstr08,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr09" select="substring-after($dqstr09,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr09 = <xsl:value-of select="concat($sq,$indqstr09,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="indqstr10" select="substring-after($dqstr10,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> indqstr10 = <xsl:value-of select="concat($sq,$indqstr10,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="positiontec" select="positiontec"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> positiontec = <xsl:value-of select="concat($sq,$positiontec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="postcharn1tec"
+                    select="translate(substring(substring-after($pren1tec,$curtec),1, 1),$letulc,$letulcsub)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> postcharn1tec = <xsl:value-of select="concat($sq,$postcharn1tec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="precharn1tec"
+                    select="translate(substring(substring-before($pren1tec,$curtec),string-length(substring-before($pren1tec,$curtec)), 1),$letulc,$letulcsub)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> precharn1tec = <xsl:value-of select="concat($sq,$precharn1tec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr01" select="ldqstr01"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr01 = <xsl:value-of select="concat($sq,$ldqstr01,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr02" select="ldqstr02"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr02 = <xsl:value-of select="concat($sq,$ldqstr02,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr03" select="ldqstr03"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr03 = <xsl:value-of select="concat($sq,$ldqstr03,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr04" select="ldqstr04"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr04 = <xsl:value-of select="concat($sq,$ldqstr04,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr05" select="ldqstr05"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr05 = <xsl:value-of select="concat($sq,$ldqstr05,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr06" select="ldqstr06"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr06 = <xsl:value-of select="concat($sq,$ldqstr06,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr07" select="ldqstr07"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr07 = <xsl:value-of select="concat($sq,$ldqstr07,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr08" select="ldqstr08"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr08 = <xsl:value-of select="concat($sq,$ldqstr08,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr09" select="ldqstr09"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr09 = <xsl:value-of select="concat($sq,$ldqstr09,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="ldqstr10" select="substring-before($indqstr10,$ldq)"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> ldqstr10 = <xsl:value-of select="concat($sq,$ldqstr10,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff01"
+                    select="string-length(translate($ldqstr01,$rsq,'')) - string-length(translate($ldqstr01,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff01 = <xsl:value-of select="concat($sq,$sqdiff01,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff02"
+                    select="string-length(translate($ldqstr02,$rsq,'')) - string-length(translate($ldqstr02,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff02 = <xsl:value-of select="concat($sq,$sqdiff02,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff03"
+                    select="string-length(translate($ldqstr03,$rsq,'')) - string-length(translate($ldqstr03,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff03 = <xsl:value-of select="concat($sq,$sqdiff03,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff04"
+                    select="string-length(translate($ldqstr04,$rsq,'')) - string-length(translate($ldqstr04,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff04 = <xsl:value-of select="concat($sq,$sqdiff04,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff05"
+                    select="string-length(translate($ldqstr05,$rsq,'')) - string-length(translate($ldqstr05,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff05 = <xsl:value-of select="concat($sq,$sqdiff05,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff06"
+                    select="string-length(translate($ldqstr06,$rsq,'')) - string-length(translate($ldqstr06,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff06 = <xsl:value-of select="concat($sq,$sqdiff06,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff07"
+                    select="string-length(translate($ldqstr07,$rsq,'')) - string-length(translate($ldqstr07,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff07 = <xsl:value-of select="concat($sq,$sqdiff07,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff08"
+                    select="string-length(translate($ldqstr08,$rsq,'')) - string-length(translate($ldqstr08,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff08 = <xsl:value-of select="concat($sq,$sqdiff08,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff09"
+                    select="string-length(translate($ldqstr09,$rsq,'')) - string-length(translate($ldqstr09,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff09 = <xsl:value-of select="concat($sq,$sqdiff09,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="sqdiff10"
+                    select="string-length(translate($ldqstr10,$rsq,'')) - string-length(translate($ldqstr10,$lsq,''))"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> sqdiff10 = <xsl:value-of select="concat($sq,$sqdiff10,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:comment>
+         <xsl:value-of select="concat(' ',preceding::chapter[1]/@number,':',preceding::verse[1]/@number,' ')"/>
+      </xsl:comment>
+      <xsl:element name="div">
+         <xsl:attribute name="class">
+            <xsl:value-of select="concat(@style,' ',name())"/>
+            <xsl:if test="preceding::chapter"><!--common para errors--><!--ref 9.1 - rank=-->
+               <xsl:if test="contains(translate(.,$numb,$numbsub),'#:#')">
+                  <xsl:if test="contains(translate(translate(.,$letlc,''),$numb,$numbsub),'#-#')">
+                     <xsl:text> err-para--mid-9-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref 23.1 - rank=-->
+               <xsl:if test="not(@style = 'b') and not(@style = 'b2')  and not(@style = 'tc2')  and not(@style = 'tc3') and not(@style = 'tc4') and not(@style = 'tc5')">
+                  <xsl:if test="string-length(text()) = 0 and count(*) = 0">
+                     <xsl:text> err-para--mid-23-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.1 - rank=-->
+               <xsl:if test="contains(.,'’”') or contains(.,'’ ”') ">
+                  <xsl:text> err-para--mid-C07-1</xsl:text>
+               </xsl:if>
+               <!--ref C07.2 - rank=-->
+               <xsl:if test="contains(.,'”’') or contains(.,'” ’') ">
+                  <xsl:text> err-para--mid-C07-2</xsl:text>
+               </xsl:if>
+               <!--ref C07.3 - rank=-->
+               <xsl:if test="contains(.,'“‘')  or contains(.,'“ ‘') ">
+                  <xsl:text> err-para--mid-C07-3</xsl:text>
+               </xsl:if>
+               <!--ref C07.4 - rank=-->
+               <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
+                  <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C08.1 - rank=1-->
+               <xsl:if test="contains(.,'...')">
+                  <xsl:text> err-para--mid-C08-1</xsl:text>
+               </xsl:if>
+               <!--ref C08.15 - rank=1-->
+               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub),' …$')">
+                  <xsl:if test="not(  contains(translate(.,'“‘','@@'),'@ …') ) ">
+                     <xsl:text> err-para--mid-C08-15</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C08.2 - rank=2-->
+               <xsl:if test="contains(.,'. . .')">
+                  <xsl:text> err-para--mid-C08-2</xsl:text>
+               </xsl:if>
+               <!--ref C08.3 - rank=3-->
+               <xsl:if test="contains(.,'. . .')">
+                  <xsl:text> err-para--mid-C08-3</xsl:text>
+               </xsl:if>
+               <!--ref C08.4 - rank=4-->
+               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub),'$…$')">
+                  <xsl:text> err-para--mid-C08-4</xsl:text>
+               </xsl:if>
+               <!--ref 26.1 - rank=5-->
+               <xsl:if test="contains(text(),$sq) or contains(text(),$dq) ">
+                  <xsl:text> err-para--mid-26-1</xsl:text>
+               </xsl:if>
+               <!--ref C08.6 - rank=6-->
+               <xsl:if test="contains(.,' ….')">
+                  <xsl:text> err-para--mid-C08-6</xsl:text>
+               </xsl:if>
+               <!--ref C08.7 - rank=7-->
+               <xsl:if test="contains(.,' …,')">
+                  <xsl:text> err-para--mid-C08-7</xsl:text>
+               </xsl:if>
+               <!--ref C08.8 - rank=8-->
+               <xsl:if test="contains(.,' …?')">
+                  <xsl:text> err-para--mid-C08-8</xsl:text>
+               </xsl:if>
+               <!--ref C08.26 - rank=8-->
+               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub2),'…L') ">
+                  <xsl:text> err-para--mid-C08-26</xsl:text>
+               </xsl:if>
+               <!--ref C08.9 - rank=9-->
+               <xsl:if test="contains(.,' …!')">
+                  <xsl:text> err-para--mid-C08-9</xsl:text>
+               </xsl:if>
+               <!--ref C08.10 - rank=10-->
+               <xsl:if test="contains(.,' …”')">
+                  <xsl:text> err-para--mid-C08-10</xsl:text>
+               </xsl:if>
+               <!--ref C08.25 - rank=10-->
+               <xsl:if test="contains(.,';…')">
+                  <xsl:text> err-para--mid-C08-25</xsl:text>
+               </xsl:if>
+               <!--ref C08.11 - rank=11-->
+               <xsl:if test="contains(.,' …’')">
+                  <xsl:text> err-para--mid-C08-11</xsl:text>
+               </xsl:if>
+               <!--ref C08.12 - rank=12-->
+               <xsl:if test="contains(.,',…')">
+                  <xsl:text> err-para--mid-C08-12</xsl:text>
+               </xsl:if>
+               <!--ref C08.13 - rank=13-->
+               <xsl:if test="contains(translate(.,'“‘','@@'),'@ …')">
+                  <xsl:text> err-para--mid-C08-13</xsl:text>
+               </xsl:if>
+               <!--ref C08.16 - rank=16-->
+               <xsl:if test="contains($paratxt,'…(')">
+                  <xsl:text> err-para--mid-C08-16</xsl:text>
+               </xsl:if>
+               <!--ref C08.17 - rank=17-->
+               <xsl:if test="contains(translate($paratxt,$letulc,$letulcsub2),'L… U') or contains(translate(translate($paratxt,'“‘','@@'),$letulc,$letulcsub2),'L… @U')">
+                  <xsl:text> err-para--mid-C08-17</xsl:text>
+               </xsl:if>
+               <!--ref C08.18 - rank=18-->
+               <xsl:if test="contains(translate(translate($paratxt,'’”','@@'),$letulc,$letulcsub2),'L…@ U')">
+                  <xsl:text> err-para--mid-C08-18</xsl:text>
+               </xsl:if>
+               <!--specific para errors-->
+               <!--ref 12.1 - rank=-->
+               <xsl:if test="$counttec &gt; 0 and contains($pren1tec,$curtec) and $precharn1tec != '$' and $postcharn1tec != '$'">
+                  <xsl:if test="$countpres5 &lt; $countpren1">
+                     <xsl:text> err-para-n1-mid-12-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref 14.1 - rank=-->
+               <xsl:if test="position() != last()">
+                  <xsl:if test="not(following-sibling::*[1][@style = 'rem' or @style = 'n1' or @style = 'n2' or @style = 'n3' or @style = 'ntn' or @style = 'qp' or @style = 'q1tn' or @style = 'q2tn' or @style = 'b' or @style = 'b2' or @style = 'b3' or @style = 'p' or @style = 's5' or @style = 'li1' or @style = 'hb1' or @style = 's3' or name() = 'chapter' or @style = 'gra'])">
+                     <xsl:text> err-para-n1-post-14-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref 10.1.4 - rank=5-->
+               <xsl:if test="$counttec + $countteu  = 0 ">
+                  <xsl:text> err-para-n1-mid-10-1-4</xsl:text>
+               </xsl:if>
+            </xsl:if>
+         </xsl:attribute>
+         <xsl:variable name="closed" select="''"/>
+         <xsl:element name="span">
+            <xsl:attribute name="class">
+               <xsl:value-of select="concat('sfm-',@style,' sfm')"/>
+            </xsl:attribute>
+            <xsl:value-of select="concat('\',@style,' ')"/>
+         </xsl:element>
+         <xsl:apply-templates select="node()"/>
+         <xsl:if test="contains($indqstr01,'“') and $sqdiff01 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr01,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr02,'“') and $sqdiff02 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr02,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr03,'“') and $sqdiff03 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr03,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr04,'“') and $sqdiff04 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr04,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr05,'“') and $sqdiff05 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr05,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr06,'“') and $sqdiff06 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr06,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr07,'“') and $sqdiff07 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr07,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr08,'“') and $sqdiff08 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr08,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr09,'“') and $sqdiff09 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr09,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+         <xsl:if test="contains($indqstr10,'“') and $sqdiff10 = 0">
+            <xsl:text> </xsl:text>
+            <xsl:element name="span">
+               <xsl:attribute name="class">
+                  <xsl:value-of select="concat('quote-error-',@style)"/>
+               </xsl:attribute>
+               <xsl:value-of select="concat('“',substring-after($indqstr10,'“'),'”')"/>
+            </xsl:element>
+         </xsl:if>
+      </xsl:element>
+   </xsl:template>
    <!-- para @style=s3 -->
    <xsl:template match="para[@style = 's3']">
       <xsl:variable name="paratxt">
@@ -4165,6 +4455,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="refcolonv" select="substring-after(node()[not(self::*)],':')"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> refcolonv = <xsl:value-of select="concat($sq,$refcolonv,$sq,' ')"/>
@@ -4298,6 +4592,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -4453,6 +4771,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="preverse" select="preceding::verse[1]/@number"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> preverse = <xsl:value-of select="concat($sq,$preverse,$sq,' ')"/>
@@ -4615,6 +4937,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
                </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
                   <xsl:text> err-para--mid-C08-1</xsl:text>
@@ -4749,6 +5095,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="preverse" select="preceding::verse[1]/@number"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> preverse = <xsl:value-of select="concat($sq,$preverse,$sq,' ')"/>
@@ -4917,6 +5267,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
                </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
                   <xsl:text> err-para--mid-C08-1</xsl:text>
@@ -5051,6 +5425,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       <xsl:comment>
 paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:comment>
+      <xsl:variable name="parasfm">
+         <xsl:apply-templates select="node()" mode="parasfm"/>
+      </xsl:variable>
+      <xsl:comment select="$parasfm"/>
       <xsl:variable name="countf" select="count(*[@style = 'f'])"/>
       <xsl:if test="$debug = 'on'">
          <xsl:comment> countf = <xsl:value-of select="concat($sq,$countf,$sq,' ')"/>
@@ -5099,6 +5477,30 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                <!--ref C07.4 - rank=-->
                <xsl:if test="contains(.,'‘“') or contains(.,'‘ “') ">
                   <xsl:text> err-para--mid-C07-4</xsl:text>
+               </xsl:if>
+               <!--ref C07.5.1 - rank=-->
+               <xsl:if test=" contains(.,'” ')">
+                  <xsl:if test="not(contains(.,'” ’'))">
+                     <xsl:text> err-para---C07-5-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.5.2 - rank=-->
+               <xsl:if test=" contains(.,'’ ')">
+                  <xsl:if test="not(contains(.,'’ ”'))">
+                     <xsl:text> err-para---C07-5-2</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.1 - rank=1-->
+               <xsl:if test="not(descendant::*[@style = 'ros']) and contains(.,' ')">
+                  <xsl:if test="not(contains(translate(.,$smtquotes,$smtquotessub),'~ '))">
+                     <xsl:text> err-para---C07-6-1</xsl:text>
+                  </xsl:if>
+               </xsl:if>
+               <!--ref C07.6.2 - rank=1-->
+               <xsl:if test="child::*[@style = 'ros'] and contains($paratxt,'’ ')">
+                  <xsl:if test="not(contains($paratxt,'’ ”'))">
+                     <xsl:text> err-para---C07-6-2</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref C08.1 - rank=1-->
                <xsl:if test="contains(.,'...')">
@@ -6424,6 +6826,22 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
          <xsl:comment> preellipsisstring = <xsl:value-of select="concat($sq,$preellipsisstring,$sq,' ')"/>
          </xsl:comment>
       </xsl:if>
+      <xsl:variable name="countprenode" select="count(preceding-sibling::node())"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countprenode = <xsl:value-of select="concat($sq,$countprenode,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countpreros" select="count(preceding-sibling::*[@style = 'ros'])"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countpreros = <xsl:value-of select="concat($sq,$countpreros,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
+      <xsl:variable name="countposttec"
+                    select="count(following-sibling::*[@style = 'tec'])"/>
+      <xsl:if test="$debug = 'on'">
+         <xsl:comment> countposttec = <xsl:value-of select="concat($sq,$countposttec,$sq,' ')"/>
+         </xsl:comment>
+      </xsl:if>
       <xsl:comment>
          <xsl:value-of select="concat(' ',preceding::chapter[1]/@number,':',preceding::verse[1]/@number,' ')"/>
       </xsl:comment>
@@ -6432,8 +6850,10 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
             <xsl:value-of select="concat(@style,' ',name())"/>
             <xsl:if test="preceding::chapter">
                <!--specific char errors--><!--ref 10.2.1 - rank=-->
-               <xsl:if test="$countpresibnode &gt; 0">
-                  <xsl:text> err-char-tec-mid-10-2-1</xsl:text>
+               <xsl:if test="$countpreros = 0 and $countposttec = 0 and $countpretec = 0">
+                  <xsl:if test="$countpresibnode &gt; 0">
+                     <xsl:text> err-char-tec--10-2-1</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref 11.1 - rank=-->
                <xsl:if test="translate(substring(.,1,1),$invalidtecfirstpunc,'%%') = '%'">
@@ -6444,20 +6864,28 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
                   <xsl:text> err-char-tec-mid-20-3</xsl:text>
                </xsl:if>
                <!--ref 10.32.1 - rank=3-->
-               <xsl:if test="not(following::char[1][@style='ros'])">
+               <xsl:if test=" count(following-sibling::char[@style = 'tec']) = 0">
                   <xsl:if test="not($lastchar = ':')">
                      <xsl:text> err-char-tec-mid-10-32-1</xsl:text>
                   </xsl:if>
                </xsl:if>
                <!--ref 10.32.2 - rank=3-->
-               <xsl:if test="not($lastchar = ':')">
-                  <xsl:if test="not(following::char[1][@style='ros'])">
+               <xsl:if test="count(following-sibling::char[@style = 'tec']) &gt; 0">
+                  <xsl:if test="$lastchar = ':'">
                      <xsl:text> err-char-tec-mid-10-32-2</xsl:text>
                   </xsl:if>
                </xsl:if>
+               <!--ref 10.32.3 - rank=4-->
+               <xsl:if test="count(preceding-sibling::char[@style = 'tec']) + count(following-sibling::char[@style = 'tec']) &gt; 0">
+                  <xsl:if test="not(preceding-sibling::char[1]/@style = 'ros')">
+                     <xsl:text> err-char-tec-pre-10-32-3</xsl:text>
+                  </xsl:if>
+               </xsl:if>
                <!--ref 10.2.3 - rank=5-->
-               <xsl:if test="$countpretec &gt; 0">
-                  <xsl:text> err-char-tec-pre-10-2-3</xsl:text>
+               <xsl:if test="$countpreros = 0 and $countposttec = 0 and $countpretec = 0">
+                  <xsl:if test="$countprenode &gt; 0">
+                     <xsl:text> err-char-tec-pre-10-2-3</xsl:text>
+                  </xsl:if>
                </xsl:if>
                <!--ref 10.31 - rank=5-->
                <xsl:if test="$lastchar = ' '">
@@ -7606,12 +8034,16 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
          <xsl:attribute name="class">
             <xsl:value-of select="concat(@style,' ',name())"/>
             <xsl:if test="preceding::chapter">
-               <!--specific char errors--><!--ref 29.2 - rank=5-->
+               <!--specific char errors--><!--ref C07.7 - rank=1-->
+               <xsl:if test="not($postnodechar1 = ' ')">
+                  <xsl:text> err-char-ros--C07-7</xsl:text>
+               </xsl:if>
+               <!--ref 29.2 - rank=5-->
                <xsl:if test="translate($postnodechar1,$N29-2find,$N29-2replace) != '+'">
                   <xsl:text> err-char-ros-post-29-2</xsl:text>
                </xsl:if>
                <!--ref 29.3 - rank=5-->
-               <xsl:if test="translate($pretextlastchar,'+ …(','_+++') != '+'">
+               <xsl:if test="translate($pretextlastchar,'+ …“‘(','_+++++') != '+'">
                   <xsl:if test="string-length($pretextlastchar) &gt; 0">
                      <xsl:text> err-char-ros-pre-29-3</xsl:text>
                   </xsl:if>
