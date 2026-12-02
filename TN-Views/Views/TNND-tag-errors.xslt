@@ -1113,7 +1113,7 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:variable>
       <xsl:comment select="$parasfm"/>
       <xsl:variable name="alltext" select="."/>
-      <xsl:if test="$debug = 'on'">
+      <!-- <xsl:if test="$debug = 'on'">
          <xsl:comment> alltext = <xsl:value-of select="concat($sq,$alltext,$sq,' ')"/>
          </xsl:comment>
       </xsl:if>
@@ -1124,7 +1124,7 @@ paratxt = <xsl:value-of select="concat($sq,$paratxt,$sq,' ')"/>
       </xsl:if>
       <xsl:comment>
          <xsl:value-of select="concat(' ',preceding::chapter[1]/@number,':',preceding::verse[1]/@number,' ')"/>
-      </xsl:comment>
+      </xsl:comment> -->
       <xsl:element name="div">
          <xsl:attribute name="class">
             <xsl:value-of select="concat(@style,' ',name())"/>

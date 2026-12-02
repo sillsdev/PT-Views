@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?> 
 <ScriptureViewSettings> 
-  <EditMode>PartiallyEditableText</EditMode> 
+  <EditMode>false</EditMode> 
   <UseMarkerPopup>false</UseMarkerPopup> 
   <AllowsAnnotations>false</AllowsAnnotations> 
   <AllowsInsertComments>false</AllowsInsertComments> 
